@@ -2,13 +2,12 @@
 .hero {
     position: relative;
     width: 100%;
-    /* Define distinct height logic */
-    height: 90vh;
-    min-height: 700px;
-    max-height: 1080px;
+    height: 100vh;
+    /* FILL THE INITIAL SCREEN */
+    min-height: 750px;
     display: flex;
     flex-direction: column;
-    /* IMPORTANT: No overflow hidden here, allowing badges to break out */
+    background: var(--dark-gray);
 }
 
 /* ===== BACKGROUND LAYER ===== */
@@ -19,7 +18,6 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    /* Clips the images */
     z-index: 1;
 }
 
@@ -30,48 +28,40 @@
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-    transform: scale(1.05);
-    /* Slight zoom effect start */
+    transition: opacity 1.5s ease-in-out;
+    transform: scale(1.1);
+    /* Start zoomed in */
+}
+
+@keyframes heroZoom {
+    0% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1.0);
+    }
 }
 
 .hero__bg-slide.active {
     opacity: 1;
-    transform: scale(1);
-    transition: opacity 1.2s ease, transform 6s ease-out;
+    /* Use keyframe animation to guarantee it runs on initial load */
+    animation: heroZoom 8s linear forwards;
 }
 
-/* Fallback Gradients */
-.hero__placeholder-bg {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-.bg-style-1 {
-    background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%);
-}
-
-.bg-style-2 {
-    background: linear-gradient(135deg, #141E30 0%, #243B55 100%);
-}
-
-.bg-style-3 {
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-}
-
-.hero__pattern {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 30px 30px;
-}
-
+/* ===== SMART OVERLAY ===== */
 .hero__overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+    /* Clarity Fix: Gradient stops earlier, leaving right side 100% clear */
+    background: linear-gradient(90deg,
+            rgba(15, 23, 42, 0.95) 0%,
+            rgba(15, 23, 42, 0.8) 30%,
+            rgba(15, 23, 42, 0.1) 60%,
+            rgba(15, 23, 42, 0.0) 80%);
     z-index: 2;
+    pointer-events: none;
+    /* crucial: lets clicks pass through to image if needed (not here but good practice) */
 }
 
 /* ===== CONTENT LAYER ===== */
@@ -80,274 +70,252 @@
     z-index: 10;
     max-width: var(--container-max);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 40px;
     height: 100%;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
-    /* Add padding bottom to account for the badge space so text isn't covered */
-    padding-bottom: 80px;
+    align-items: flex-start;
+    text-align: left;
+    padding-bottom: 120px;
+    /* Increased space to account for the bottom bar */
+}
+
+.hero__content {
+    max-width: 700px;
 }
 
 .hero__label-wrapper {
     display: inline-block;
     margin-bottom: 24px;
-    animation: fadeInDown 0.8s ease-out;
+    animation: slideInRight 0.8s ease-out;
 }
 
 .hero__label {
     font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 3px;
+    font-weight: 700;
+    letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--white);
-    padding: 8px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0.9;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    /* Added shadow for readability against lighter bg */
+}
+
+.hero__label::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .hero__headline {
-    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    /* Slight bump in max size */
     font-weight: 800;
     line-height: 1.1;
     color: var(--white);
-    margin-bottom: 24px;
-    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 28px;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    /* Soft shadow */
     animation: fadeInUp 0.8s ease-out 0.1s backwards;
 }
 
 .hero__headline-light {
     font-weight: 300;
-    color: #E2E8F0;
+    color: var(--off-white);
     display: block;
     font-size: 0.6em;
-    margin-top: 12px;
-    letter-spacing: 1px;
+    margin-top: 10px;
+    letter-spacing: normal;
+    text-transform: none;
 }
 
 .hero__description {
     font-size: 1.125rem;
-    line-height: 1.8;
-    color: #CBD5E1;
-    max-width: 650px;
-    margin: 0 auto 48px;
+    line-height: 1.7;
+    color: #F1F5F9;
+    /* Brighter for contrast */
+    max-width: 600px;
+    margin: 0 0 48px 0;
+    font-weight: 500;
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+    padding-left: 24px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    /* Added shadow */
     animation: fadeInUp 0.8s ease-out 0.2s backwards;
 }
 
 .hero__actions {
     display: flex;
-    gap: 20px;
-    justify-content: center;
+    gap: 24px;
+    justify-content: flex-start;
     animation: fadeInUp 0.8s ease-out 0.3s backwards;
 }
 
-.btn-white-outline {
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: var(--white);
-    padding: 14px 32px;
+.hero__btn {
+    border-radius: 0;
+    padding: 16px 36px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
 
-.btn-white-outline:hover {
+/* SCOPED BUTTON STYLES TO PREVENT HEADER POLLUTION */
+.hero .btn-primary {
     background: var(--white);
     color: var(--primary-blue);
-    border-color: var(--white);
+    border: 1px solid var(--white);
 }
 
-/* ===== CONTROLS ===== */
+.hero .btn-primary:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+    border-color: var(--primary-blue);
+}
+
+.hero .btn-white-outline {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--white);
+    background: transparent;
+}
+
+.hero .btn-white-outline:hover {
+    border-color: var(--white);
+    background: rgba(255, 255, 255, 0.1);
+}
+
 /* ===== CONTROLS ===== */
 .hero__controls {
     position: absolute;
+    left: 40px;
     bottom: 160px;
-    /* Positioned above the badges */
-    left: 50%;
-    transform: translateX(-50%);
+    /* Moved up slightly */
     display: flex;
-    flex-direction: row;
-    /* Horizontal dots */
-    gap: 12px;
+    gap: 8px;
     z-index: 20;
-}
-
-@media (max-width: 768px) {
-    .hero__controls {
-        bottom: 140px;
-    }
 }
 
 .hero__dot {
     width: 12px;
     height: 12px;
     background: rgba(255, 255, 255, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
-    /* Rounded dots */
     cursor: pointer;
     transition: all 0.3s ease;
     padding: 0;
+    margin: 0;
 }
 
 .hero__dot.active {
     background: var(--white);
     transform: scale(1.2);
-    border-color: var(--white);
 }
 
-@media (max-width: 768px) {
-    .hero__dot {
-        width: 10px;
-        height: 10px;
-    }
-
-    .hero__dot.active {
-        width: 12px;
-        height: 12px;
-    }
-}
-
-/* ===== BADGES LAYER (THE FIX) ===== */
+/* ===== BADGES LAYER ===== */
 .hero__badges-wrapper {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
     z-index: 30;
-    /* Push slightly down to create the overlap effect with the NEXT section */
-    transform: translateY(50%);
-    display: flex;
-    justify-content: center;
-    padding: 0 24px;
+    transform: none;
+    background: var(--white);
+    border-top: 1px solid #E2E8F0;
 }
 
 .hero__badges-strip {
     display: flex;
-    background: var(--white);
-    padding: 12px 24px;
-    /* Sharp industrial look, no radius, but maybe a subtle border */
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    border-top: 4px solid var(--accent-blue);
-    /* Industrial accent */
+    justify-content: center;
+    gap: 80px;
+    /* Increased spacing to spread them out */
+    padding: 24px 0;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    background: transparent;
+    box-shadow: none;
+    border-bottom: none;
 }
 
 .hero__badge-card {
-    position: relative;
-    padding: 16px 32px;
-    border-right: 1px solid #E2E8F0;
+    padding: 0;
+    border: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s ease;
 }
 
 .hero__badge-card:last-child {
     border-right: none;
 }
 
-.hero__badge-card:hover {
-    background: #F8FAFC;
-}
-
+/* Improved Badge Image Sizing */
 .hero__badge-img-box {
-    width: 100px;
-    /* Controlled Width */
+    width: 120px;
+    /* Slightly larger */
     height: 60px;
-    /* Controlled Height */
     position: relative;
-    /* Grayscale to Color on hover for that premium look */
-    filter: grayscale(100%);
-    opacity: 0.7;
+    filter: none;
+    /* CHANGED: Full color always */
+    opacity: 1;
+    /* CHANGED: Full opacity */
     transition: all 0.3s ease;
 }
 
 .hero__badge-card:hover .hero__badge-img-box {
-    filter: grayscale(0%);
-    opacity: 1;
-    transform: scale(1.05);
+    transform: translateY(-2px);
 }
 
-.hero__tooltip {
-    position: absolute;
-    top: -30px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--dark-gray);
-    color: var(--white);
-    font-size: 11px;
-    padding: 4px 8px;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-}
-
-.hero__badge-card:hover .hero__tooltip {
-    opacity: 1;
-}
-
-/* ===== ANIMATIONS ===== */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* ===== RESPONSIVE TWEAKS ===== */
-@media (max-width: 768px) {
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
     .hero {
         height: auto;
         min-height: 100vh;
-        padding-bottom: 120px;
-        /* Space for badges wrapping */
+    }
+
+    .hero__badges-strip {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero__container {
+        padding: 0 24px;
+        padding-bottom: 140px;
+        /* Space for mobile badges */
     }
 
     .hero__headline {
-        font-size: 2.5rem;
+        font-size: 3rem;
+    }
+
+    .hero__controls {
+        left: 24px;
+        bottom: 180px;
     }
 
     .hero__badges-wrapper {
-        transform: translateY(0);
-        /* Remove overlap on mobile for cleaner stack */
+        padding: 12px 0;
         position: relative;
-        /* Flow naturally */
-        background: var(--white);
-        padding: 0;
     }
 
     .hero__badges-strip {
         flex-wrap: wrap;
-        width: 100%;
-        border-top: none;
-        box-shadow: none;
-        justify-content: center;
+        gap: 20px;
     }
 
-    .hero__badge-card {
-        border-right: none;
-        border-bottom: 1px solid #E2E8F0;
-        width: 50%;
+    .hero__badge-img-box {
+        width: 80px;
+        height: 40px;
     }
 }

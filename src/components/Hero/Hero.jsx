@@ -7,17 +7,17 @@ import './Hero.css';
 const heroImages = [
     {
         id: 1,
-        src: '/images/hero-1.jpg',
+        src: '/brass1.jpg',
         alt: 'Precision brass manufacturing - Industrial Facility',
     },
     {
         id: 2,
-        src: '/images/hero-2.jpg',
+        src: '/brass2.jpg',
         alt: 'High quality brass components',
     },
     {
         id: 3,
-        src: '/images/hero-3.jpg',
+        src: '/brass3.jpg',
         alt: 'Advanced engineering excellence',
     },
 ];
@@ -53,11 +53,15 @@ export default function Hero() {
                         key={img.id}
                         className={`hero__bg-slide ${index === currentSlide ? 'active' : ''}`}
                     >
-                        {/* Using CSS gradients as placeholders until real images are loaded */}
-                        <div className={`hero__placeholder-bg bg-style-${index + 1}`}>
-                            {/* Pattern Overlay */}
-                            <div className="hero__pattern" />
-                        </div>
+                        <Image
+                            src={img.src}
+                            alt={img.alt}
+                            fill
+                            priority={index === 0}
+                            style={{ objectFit: 'cover' }}
+                            quality={100}
+                            sizes="100vw"
+                        />
                     </div>
                 ))}
                 {/* Dark Overlay for Text Readability */}

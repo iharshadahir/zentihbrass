@@ -12,8 +12,6 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        {/* Increased padding-top creates space for the overlapping badge strip */}
-        <div style={{ paddingTop: '100px' }}></div>
         <About />
         <Products />
         <Industries />
